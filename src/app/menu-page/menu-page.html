@@ -1,11 +1,25 @@
-<div class="menu-page" *ngIf="restaurantMenu() as menuItems">
-    <h2>🔥 Our Full Menu</h2>
-
-    <div class="menu-grid">
-        <div class="card" *ngFor="let item of menuItems">
-            <h4>{{ item.name }}</h4>
-            <p>{{ item.price }}</p>
-            <span>${{ item.price }}</span>
-        </div>
+<div class="container py-5 mt-5" *ngIf="restaurantMenu() as menuItems">
+  <div class="row mb-5">
+    <div class="col-12 text-center">
+      <h2 class="display-4 fw-bold text-primary">🔥 Our Full Menu</h2>
+      <hr class="mx-auto w-25 border-3 border-warning opacity-100 mt-3">
     </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-6 col-lg-4" *ngFor="let item of menuItems">
+      <div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden menu-card">
+        <div class="card-body p-4">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <h4 class="card-title fw-bold mb-0 text-danger h5">{{ item.name }}</h4>
+            <span class="badge bg-success rounded-pill px-3 fs-6">${{ item.price }}</span>
+          </div>
+          <p class="card-text text-muted fst-italic">Freshly prepared with the finest ingredients from our local partners.</p>
+        </div>
+        <div class="card-footer bg-white border-0 p-4 pt-0">
+          <button class="btn btn-outline-primary btn-sm rounded-pill w-100 fw-semibold">Add to Order</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

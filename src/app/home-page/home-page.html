@@ -1,28 +1,47 @@
-<div class="container" *ngIf="restaurantInfo() as restaurant">
-    <header class="hero">
-        <h1>🌊 Welcome to {{ restaurant.name }}</h1>
-        <h2>{{ restaurant.name.toUpperCase() }}</h2>
+<div *ngIf="restaurantInfo() as restaurant">
+  <!-- Hero Section -->
+  <header class="hero d-flex flex-column justify-content-center text-white px-5 shadow-lg">
+    <div class="container py-5">
+      <h1 class="display-3 fw-bold mb-3">🌊 {{ restaurant.name }}</h1>
+      <h2 class="h4 fw-light mb-4 text-uppercase tracking-wider">{{ restaurant.name }}</h2>
+      <p class="lead mb-4 col-md-8 fs-5">
+        {{ restaurant.description }}
+      </p>
+      <a routerLink="/menu" class="btn btn-warning btn-lg px-5 py-3 fw-bold shadow-sm">View Menu</a>
+    </div>
+  </header>
 
-        <p>
-            {{ restaurant.description }}
+  <!-- About Section -->
+  <section class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-8 text-center bg-white p-5 rounded-4 shadow-sm">
+        <h3 class="display-6 mb-4 text-primary fw-semibold">About Us</h3>
+        <p class="fs-5 text-muted mb-0">
+          📍 <span class="fw-medium text-dark">{{ restaurant.address }}</span> <br />
+          📞 <span class="fw-medium text-dark">{{ restaurant.phone }}</span>
         </p>
-    </header>
+      </div>
+    </div>
+  </section>
 
-    <section class="about">
-        <h3>About Us</h3>
-        <p>
-            📍 {{ restaurant.address }} <br />
-            📞 {{ restaurant.phone }}
-        </p>
-    </section>
-
-    <section class="testimonials">
-        <h3>Testimonials</h3>
-        <div *ngFor="let t of restaurant.testimonials">
-            <blockquote>
-                "{{ t.content }}"
-            </blockquote>
-            <p><strong>- {{ t.author }}</strong></p>
+  <!-- Testimonials Section -->
+  <section class="bg-light py-5">
+    <div class="container">
+      <h3 class="display-6 text-center mb-5 text-primary fw-semibold">Testimonials</h3>
+      <div class="row g-4">
+        <div class="col-md-4" *ngFor="let t of restaurant.testimonials">
+          <div class="card h-100 border-0 shadow-sm p-4 rounded-4">
+            <div class="card-body">
+              <blockquote class="blockquote mb-0 italic">
+                <p class="fs-6 fst-italic">"{{ t.content }}"</p>
+                <footer class="blockquote-footer mt-3 mb-0">
+                  <strong class="text-dark">{{ t.author }}</strong>
+                </footer>
+              </blockquote>
+            </div>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 </div>

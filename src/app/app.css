@@ -1,41 +1,21 @@
 /* ===== Global Styles ===== */
 body {
     margin: 0;
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background-color: #f4f6f8;
-    color: #333;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: #f8f9fa;
+    color: #212529;
 }
 
-/* ===== Navbar ===== */
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 60px;
-    background: linear-gradient(to right, #003049, #005f73);
-    color: white;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+main {
+  min-height: 80vh;
 }
 
-.navbar h1 {
-    margin: 0;
-    font-size: 1.6rem;
+/* Active link highlight for Bootstrap Navbar */
+.navbar .nav-link.active {
+    font-weight: 700;
+    color: #ffc107 !important;
 }
 
-.navbar a {
-    text-decoration: none;
-    color: white;
-    margin-left: 30px;
-    font-weight: 500;
-    transition: 0.3s ease;
-}
-
-.navbar a:hover {
-    color: #fcbf49;
-    transform: translateY(-2px);
-}
-
-/* Active link highlight */
-.navbar a.active {
-    border-bottom: 2px solid #fcbf49;
+.navbar .nav-link:hover {
+    color: #ffc107 !important;
 }
