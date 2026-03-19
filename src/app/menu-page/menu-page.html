@@ -1,0 +1,11 @@
+<div class="menu-page" *ngIf="restaurantMenu() as menuItems">
+    <h2>🔥 Our Full Menu</h2>
+
+    <div class="menu-grid">
+        <div class="card" *ngFor="let item of menuItems">
+            <h4>{{ item.name }}</h4>
+            <p>{{ item.price }}</p>
+            <span>${{ item.price }}</span>
+        </div>
+    </div>
+</div>

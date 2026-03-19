@@ -1,0 +1,42 @@
+.menu-page {
+    padding: 80px 60px;
+    text-align: center;
+}
+
+.menu-page h2 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: #003049;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: white;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.card h4 {
+    color: #d62828;
+    margin-bottom: 10px;
+}
+
+.card span {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #003049;
+}

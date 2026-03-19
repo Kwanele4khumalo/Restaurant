@@ -1,0 +1,28 @@
+<div class="container" *ngIf="restaurantInfo() as restaurant">
+    <header class="hero">
+        <h1>🌊 Welcome to {{ restaurant.name }}</h1>
+        <h2>{{ restaurant.name.toUpperCase() }}</h2>
+
+        <p>
+            {{ restaurant.description }}
+        </p>
+    </header>
+
+    <section class="about">
+        <h3>About Us</h3>
+        <p>
+            📍 {{ restaurant.address }} <br />
+            📞 {{ restaurant.phone }}
+        </p>
+    </section>
+
+    <section class="testimonials">
+        <h3>Testimonials</h3>
+        <div *ngFor="let t of restaurant.testimonials">
+            <blockquote>
+                "{{ t.content }}"
+            </blockquote>
+            <p><strong>- {{ t.author }}</strong></p>
+        </div>
+    </section>
+</div>
