@@ -1,5 +1,5 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
-import { CommonModule } from '@angular/common'; // <-- import CommonModule
+import { CommonModule } from '@angular/common'; 
 import { RestaurantService } from '../../services/restaurant.service';
 import { IMenuResponse } from '../../model/IMenuResponse';
 import { Subject, takeUntil } from 'rxjs';
