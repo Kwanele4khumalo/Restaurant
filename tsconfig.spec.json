@@ -4,6 +4,10 @@
     "outDir": "./out-tsc/spec",
     "types": [
       "vitest/globals"
+    ],
+    "typeRoots": [
+      "node_modules/@types",
+      "node_modules"
     ]
   },
   "include": [
