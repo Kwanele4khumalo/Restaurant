@@ -1,7 +1,7 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common'; 
 import { RestaurantService } from '../../services/restaurant.service';
-import { IMenuResponse } from '../../model/IMenuResponse';
+import { IMenuResponse } from '../../model/menu-response';
 import { Subject, takeUntil } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 

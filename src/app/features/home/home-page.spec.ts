@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HomePage } from './home-page';
 import { RestaurantService } from '../../services/restaurant.service';
 import { of } from 'rxjs';
-import { IRestaurantResponse } from '../../model/IRestaurantResponse';
+import { IRestaurantResponse } from '../../model/restaurant-response';
 
 describe('HomePage', () => {
   let component: HomePage;

@@ -1,4 +1,4 @@
-import { ITestimonial } from "./ITestimonial";
+import { ITestimonial } from "./testimonial";
 
 export interface IRestaurantResponse {
   name: string;

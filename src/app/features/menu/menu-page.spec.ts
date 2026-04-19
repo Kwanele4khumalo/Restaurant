@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MenuPage } from './menu-page';
 import { RestaurantService } from '../../services/restaurant.service';
 import { of } from 'rxjs';
-import { IMenuResponse } from '../../model/IMenuResponse';
+import { IMenuResponse } from '../../model/menu-response';
 import { provideRouter } from '@angular/router';
 
 describe('MenuPage', () => {

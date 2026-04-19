@@ -2,8 +2,8 @@ import { TestBed } from '@angular/core/testing';
 import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { RestaurantService } from './restaurant.service';
-import { IRestaurantResponse } from '../model/IRestaurantResponse';
-import { IMenuResponse } from '../model/IMenuResponse';
+import { IRestaurantResponse } from '../model/restaurant-response';
+import { IMenuResponse } from '../model/menu-response';
 
 describe('RestaurantService', () => {
   let service: RestaurantService;

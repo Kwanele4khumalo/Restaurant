@@ -1,8 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
 import { Observable } from 'rxjs';
-import { IRestaurantResponse } from '../model/IRestaurantResponse';
-import { IMenuResponse } from '../model/IMenuResponse';
+import { IRestaurantResponse } from '../model/restaurant-response';
+import { IMenuResponse } from '../model/menu-response';
 
 @Injectable({
   providedIn: 'root',

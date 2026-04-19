@@ -1,6 +1,6 @@
 import { Component, signal, computed, inject, DestroyRef } from '@angular/core';
 import { RestaurantService } from '../../services/restaurant.service';
-import { IRestaurantResponse } from '../../model/IRestaurantResponse';
+import { IRestaurantResponse } from '../../model/restaurant-response';
 import { CommonModule } from '@angular/common';
 import { pipe, Subject, takeUntil } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
