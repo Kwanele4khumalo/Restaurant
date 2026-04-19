@@ -1,33 +1,20 @@
-import { Component, signal, computed, inject, DestroyRef } from '@angular/core';
-import { RestaurantService } from '../../services/restaurant.service';
-import { IRestaurantResponse } from '../../model/restaurant-response';
+import { Component, inject, OnInit } from '@angular/core';
+import { RestaurantStore } from '../../core/store/restaurant.store';
 import { CommonModule } from '@angular/common';
-import { pipe, Subject, takeUntil } from 'rxjs';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-home-page',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './home-page.html',
   styleUrl: './home-page.css',
 })
-export class HomePage {
-  private readonly destroyRef = inject(DestroyRef);
-  restaurantService = inject(RestaurantService);
-  restaurantInfo = signal<IRestaurantResponse | null>(null);
+export class HomePage implements OnInit {
+  protected readonly store = inject(RestaurantStore);
+  restaurantInfo = this.store.restaurantInfo;
 
   ngOnInit(): void {
-    this.restaurantService
-      .getRestaurantInformation()
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe({
-        next: (result: IRestaurantResponse) => {
-          this.restaurantInfo.set(result);
-        },
-        error: (err: Error) => {
-          console.error('Error:', err);
-        },
-      });
+    this.store.loadRestaurantInfo();
   }
 }

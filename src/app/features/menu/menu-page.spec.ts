@@ -1,14 +1,15 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MenuPage } from './menu-page';
-import { RestaurantService } from '../../services/restaurant.service';
-import { of } from 'rxjs';
-import { IMenuResponse } from '../../model/menu-response';
+import { RestaurantStore } from '../../core/store/restaurant.store';
+import { IMenuResponse } from '../../core/models/menu-response';
 import { provideRouter } from '@angular/router';
+import { signal } from '@angular/core';
+import { describe, it, expect, beforeEach } from 'vitest';
 
 describe('MenuPage', () => {
   let component: MenuPage;
   let fixture: ComponentFixture<MenuPage>;
-  let mockRestaurantService: any;
+  let mockStore: any;
 
   const mockMenu: IMenuResponse[] = [
     { id: 1, name: 'Tuna Steak', price: 28 },
@@ -18,14 +19,15 @@ describe('MenuPage', () => {
   ];
 
   beforeEach(async () => {
-    mockRestaurantService = {
-      getRestaurantMenu: () => of(mockMenu)
+    mockStore = {
+      menu: signal(mockMenu),
+      loadMenu: () => {}
     };
 
     await TestBed.configureTestingModule({
       imports: [MenuPage],
       providers: [
-        { provide: RestaurantService, useValue: mockRestaurantService },
+        { provide: RestaurantStore, useValue: mockStore },
         provideRouter([])
       ]
     })

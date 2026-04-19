@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
-import { HomePage } from './home-page/home-page';
-import { MenuPage } from './menu-page/menu-page';
+import { HomePage } from './features/home/home-page';
+import { MenuPage } from './features/menu/menu-page';
 
 export const routes: Routes = [
     {path: '',component: HomePage},

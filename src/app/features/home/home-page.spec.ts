@@ -1,13 +1,14 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HomePage } from './home-page';
-import { RestaurantService } from '../../services/restaurant.service';
-import { of } from 'rxjs';
-import { IRestaurantResponse } from '../../model/restaurant-response';
+import { RestaurantStore } from '../../core/store/restaurant.store';
+import { IRestaurantResponse } from '../../core/models/restaurant-response';
+import { signal } from '@angular/core';
+import { describe, it, expect, beforeEach } from 'vitest';
 
 describe('HomePage', () => {
   let component: HomePage;
   let fixture: ComponentFixture<HomePage>;
-  let mockRestaurantService: any;
+  let mockStore: any;
 
   const mockInfo: IRestaurantResponse = {
     name: 'Coastal Flame',
@@ -20,14 +21,15 @@ describe('HomePage', () => {
   };
 
   beforeEach(async () => {
-    mockRestaurantService = {
-      getRestaurantInformation: () => of(mockInfo)
+    mockStore = {
+      restaurantInfo: signal(mockInfo),
+      loadRestaurantInfo: () => {}
     };
 
     await TestBed.configureTestingModule({
       imports: [HomePage],
       providers: [
-        { provide: RestaurantService, useValue: mockRestaurantService }
+        { provide: RestaurantStore, useValue: mockStore }
       ]
     })
     .compileComponents();

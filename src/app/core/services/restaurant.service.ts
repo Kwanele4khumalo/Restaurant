@@ -1,21 +1,25 @@
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { inject, Injectable, signal } from '@angular/core';
-import { Observable } from 'rxjs';
-import { IRestaurantResponse } from '../model/restaurant-response';
-import { IMenuResponse } from '../model/menu-response';
+import { Observable, timeout } from 'rxjs';
+import { environment } from '../../../environments/environment';
+import { IRestaurantResponse } from '../models/restaurant-response';
+import { IMenuResponse } from '../models/menu-response';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Injectable({ providedIn: 'root' })
 export class RestaurantService {
-  http = inject(HttpClient);
-  readonly apiUrl = signal('http://localhost:3000');
+  private readonly http = inject(HttpClient);
+  private readonly apiBaseUrl = environment.apiBaseUrl;
+  private readonly REQUEST_TIMEOUT_MS = 10_000;
 
   getRestaurantInformation(): Observable<IRestaurantResponse> {
-    return this.http.get<IRestaurantResponse>(this.apiUrl() + '/restaurant/info');
+    return this.http
+      .get<IRestaurantResponse>(`${this.apiBaseUrl}/restaurant/info`)
+      .pipe(timeout(this.REQUEST_TIMEOUT_MS));
   }
 
   getRestaurantMenu(): Observable<IMenuResponse[]> {
-    return this.http.get<IMenuResponse[]>(this.apiUrl() + '/menu');
+    return this.http
+      .get<IMenuResponse[]>(`${this.apiBaseUrl}/menu`)
+      .pipe(timeout(this.REQUEST_TIMEOUT_MS));
   }
 }

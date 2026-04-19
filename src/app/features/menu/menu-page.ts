@@ -1,9 +1,6 @@
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common'; 
-import { RestaurantService } from '../../services/restaurant.service';
-import { IMenuResponse } from '../../model/menu-response';
-import { Subject, takeUntil } from 'rxjs';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { RestaurantStore } from '../../core/store/restaurant.store';
 
 @Component({
   selector: 'app-menu-page',
@@ -12,22 +9,11 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
   templateUrl: './menu-page.html',
   styleUrls: ['./menu-page.css'],
 })
-export class MenuPage {
-  restaurantService = inject(RestaurantService);
-  restaurantMenu = signal<IMenuResponse[] | null>(null);
-  private readonly destroyRef = inject(DestroyRef);
+export class MenuPage implements OnInit {
+  protected readonly store = inject(RestaurantStore);
+  restaurantMenu = this.store.menu;
 
   ngOnInit(): void {
-    this.restaurantService
-      .getRestaurantMenu()
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe({
-        next: (result: IMenuResponse[]) => {
-          this.restaurantMenu.set(result);
-        },
-        error: (err: Error) => {
-          console.error('Error:', err);
-        },
-      });
+    this.store.loadMenu();
   }
 }
